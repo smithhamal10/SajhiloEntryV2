@@ -1,0 +1,32 @@
+﻿# Private configuration and credentials
+/config.php
+
+# Composer dependencies
+/vendor/
+
+# Debug and testing files
+/debug-output.txt
+/debug-pdf.php
+/smtp-test.php
+
+# User uploads and generated documents
+/uploads/pdfs/*
+!/uploads/pdfs/.htaccess
+!/uploads/pdfs/index.html
+
+/uploads/proofs/*
+!/uploads/proofs/.htaccess
+!/uploads/proofs/index.html
+
+/uploads/xml/*
+!/uploads/xml/.htaccess
+!/uploads/xml/index.html
+
+# Local application data
+/storage/*
+!/storage/.htaccess
+!/storage/index.html
+
+# Operating system files
+.DS_Store
+Thumbs.db

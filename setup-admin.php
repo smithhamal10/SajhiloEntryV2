@@ -1,0 +1,7 @@
+<?php
+require __DIR__.'/app/bootstrap.php';
+/* Run once after importing database.sql. Then DELETE this file. */
+$count=(int)db()->query("SELECT COUNT(*) FROM users WHERE role='admin'")->fetchColumn();
+$msg='';
+if($_SERVER['REQUEST_METHOD']==='POST' && $count===0){csrf_check();$email=strtolower(trim($_POST['email']??''));$key=$_POST['setup_key']??'';$expected=getenv('SAJHILO_SETUP_KEY')?:'211441';if(!hash_equals($expected,$key))$msg='Setup key is incorrect.';elseif(!filter_var($email,FILTER_VALIDATE_EMAIL))$msg='Enter a valid email.';else{$q=db()->prepare("UPDATE users SET role='admin',access_status='active' WHERE email=?");$q->execute([$email]);$msg=$q->rowCount()?'Admin role assigned. Delete setup-admin.php now.':'No matching registered user found.';}}
+page_header('Initial admin setup');?><div class="auth-wrap"><div class="auth-card"><h1>Initial admin setup</h1><?php if($count>0)echo '<div class="alert warning">An admin already exists. Delete this file.</div>';if($msg)echo '<div class="alert">'.e($msg).'</div>';?><p>Register and verify your account first. Then promote it here using a secret setup key. Set environment variable SAJHILO_SETUP_KEY before running this page.</p><form method="post"><input type="hidden" name="csrf" value="<?=e(csrf_token())?>"><label>Registered email</label><input type="email" name="email" required><label>Setup key</label><input type="password" name="setup_key" required><button class="btn primary full" <?=$count>0?'disabled':''?>>Promote to admin</button></form></div></div><?php page_footer();?>

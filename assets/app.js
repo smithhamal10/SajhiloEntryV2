@@ -1,0 +1,2 @@
+document.querySelectorAll('[data-toggle]').forEach(btn=>{btn.addEventListener('click',()=>{const input=document.getElementById(btn.dataset.toggle);if(!input)return;const show=input.type==='password';input.type=show?'text':'password';btn.setAttribute('aria-label',show?'Hide password':'Show password');btn.classList.toggle('is-visible',show);});});
+document.querySelectorAll('input[type=file]').forEach(input=>input.addEventListener('change',()=>{const label=input.closest('.dropzone');if(label&&input.files[0])label.querySelector('b').textContent=input.files[0].name;}));

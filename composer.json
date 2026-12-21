@@ -1,0 +1,10 @@
+{
+  "require": {
+    "php": ">=8.0",
+    "phpmailer/phpmailer": "^7.5",
+    "smalot/pdfparser": "^2.15"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}
